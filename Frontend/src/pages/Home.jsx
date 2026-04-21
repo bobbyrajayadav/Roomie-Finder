@@ -57,7 +57,7 @@ const Home = () => {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden mesh-gradient">
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <motion.div 
@@ -83,7 +83,7 @@ const Home = () => {
               Trusted by 5,000+ Students
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
               Find Your Perfect <br />
               <span className="text-gradient">Space</span> Away From Home
             </h1>
@@ -127,7 +127,7 @@ const Home = () => {
 
                   <button 
                     type="submit" 
-                    className="btn-primary flex items-center justify-center gap-2 group whitespace-nowrap px-8"
+                    className="btn-primary flex items-center justify-center gap-2 group whitespace-nowrap px-8 w-full md:w-auto py-4"
                   >
                     Explore Now
                     <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -140,14 +140,14 @@ const Home = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-surface">
+      <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4"
+              className="text-3xl md:text-4xl font-extrabold text-white mb-4"
             >
               Why Students Trust Roomie Finder?
             </motion.h2>
@@ -165,13 +165,13 @@ const Home = () => {
               <motion.div 
                 key={idx}
                 variants={itemVariants}
-                className="group p-8 rounded-3xl bg-surface-soft border border-slate-100 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300"
+                className="group p-8 rounded-3xl glass-card-dark border border-white/5 hover:border-brand-500/50 hover:shadow-2xl hover:shadow-brand-500/20 transition-all duration-300"
               >
                 <div className={`w-14 h-14 ${feature.bg} ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                   <feature.icon size={28} />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{feature.desc}</p>
+                <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                <p className="text-slate-300 leading-relaxed">{feature.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -179,7 +179,7 @@ const Home = () => {
       </section>
 
       {/* Trust Stats / Section */}
-      <section className="py-16 bg-brand-900 text-white overflow-hidden relative">
+      <section className="py-16 bg-brand-900/40 backdrop-blur-xl border-y border-white/10 text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 opacity-10 pointer-events-none">
            <Building size={400} />
         </div>

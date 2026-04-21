@@ -17,11 +17,20 @@ const Login = () => {
     setLoading(true);
     setError(null);
     
-    const response = await login(email, password);
-    if (response.success) {
-      navigate('/properties');
-    } else {
-      setError(response.message);
+    try {
+      const response = await login(email, password);
+      if (response.success) {
+        navigate('/properties');
+      } else {
+        setError([response.message]);
+      }
+    } catch (err) {
+      const backendErrors = err.response?.data?.errors;
+      if (Array.isArray(backendErrors)) {
+        setError(backendErrors);
+      } else {
+        setError([err.response?.data?.message || 'Login failed']);
+      }
     }
     setLoading(false);
   };
@@ -62,7 +71,15 @@ const Login = () => {
               className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-start gap-3 mb-6"
             >
               <AlertCircle className="text-red-400 shrink-0 mt-0.5" size={18} />
-              <p className="text-sm text-red-200">{error}</p>
+              <div className="flex flex-col gap-1">
+                {Array.isArray(error) ? (
+                  error.map((err, idx) => (
+                    <p key={idx} className="text-sm text-red-200">{err}</p>
+                  ))
+                ) : (
+                  <p className="text-sm text-red-200">{error}</p>
+                )}
+              </div>
             </motion.div>
           )}
 

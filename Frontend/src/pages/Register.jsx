@@ -11,6 +11,7 @@ const Register = () => {
     email: '',
     phone: '',
     password: '',
+    confirmPassword: '',
     role: 'Student'
   });
   const [error, setError] = useState(null);
@@ -26,6 +27,13 @@ const Register = () => {
     e.preventDefault();
     setLoading(true);
     setError(null);
+
+    // Frontend Validation
+    if (formData.password !== formData.confirmPassword) {
+      setError(['Passwords do not match']);
+      setLoading(false);
+      return;
+    }
     
     try {
       await axios.post('http://localhost:5000/api/auth/register', formData);
@@ -33,7 +41,12 @@ const Register = () => {
       await login(formData.email, formData.password);
       navigate(formData.role === 'PropertyOwner' ? '/dashboard' : '/properties');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
+      const backendErrors = err.response?.data?.errors;
+      if (Array.isArray(backendErrors)) {
+        setError(backendErrors);
+      } else {
+        setError([err.response?.data?.message || 'Registration failed']);
+      }
     }
     setLoading(false);
   };
@@ -74,7 +87,15 @@ const Register = () => {
               className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-start gap-3 mb-6"
             >
               <AlertCircle className="text-red-400 shrink-0 mt-0.5" size={18} />
-              <p className="text-sm text-red-200">{error}</p>
+              <div className="flex flex-col gap-1">
+                {Array.isArray(error) ? (
+                  error.map((err, idx) => (
+                    <p key={idx} className="text-sm text-red-200">{err}</p>
+                  ))
+                ) : (
+                  <p className="text-sm text-red-200">{error}</p>
+                )}
+              </div>
             </motion.div>
           )}
 
@@ -160,6 +181,20 @@ const Register = () => {
                   required
                   className="w-full bg-slate-800/50 border border-slate-700 text-white rounded-xl py-3.5 pl-11 pr-4 focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition-all placeholder:text-slate-500"
                   placeholder="Create Password"
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="relative group">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within:text-brand-400 transition-colors">
+                  <Lock size={18} />
+                </div>
+                <input
+                  name="confirmPassword"
+                  type="password"
+                  required
+                  className="w-full bg-slate-800/50 border border-slate-700 text-white rounded-xl py-3.5 pl-11 pr-4 focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition-all placeholder:text-slate-500"
+                  placeholder="Confirm Password"
                   onChange={handleChange}
                 />
               </div>

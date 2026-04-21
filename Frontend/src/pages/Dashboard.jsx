@@ -49,7 +49,7 @@ const Dashboard = () => {
 
   const fetchMyProperties = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/properties/me', {
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/properties/me`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setProperties(data);
@@ -64,7 +64,7 @@ const Dashboard = () => {
       fetchInbox();
       
       if (!socketRef.current) {
-         socketRef.current = io('http://localhost:5000');
+         socketRef.current = io(import.meta.env.VITE_API_URL);
          socketRef.current.emit('register_user', user._id);
          
          socketRef.current.on('receive_message', (msg) => {
@@ -85,7 +85,7 @@ const Dashboard = () => {
 
   const fetchInbox = async () => {
     try {
-       const { data } = await axios.get('http://localhost:5000/api/chat/inbox', {
+       const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/chat/inbox`, {
          headers: { Authorization: `Bearer ${user.token}` }
        });
        setInbox(data);
@@ -95,7 +95,7 @@ const Dashboard = () => {
   const openConversation = async (contactId, propertyId, contactName, propertyTitle) => {
      setSelectedChat({ contactId, propertyId, contactName, propertyTitle });
      try {
-       const { data } = await axios.get(`http://localhost:5000/api/chat/${propertyId}/${contactId}`, {
+       const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/chat/${propertyId}/${contactId}`, {
          headers: { Authorization: `Bearer ${user.token}` }
        });
        setChatMessages(data);
@@ -161,14 +161,14 @@ const Dashboard = () => {
       }
 
       if (editPropertyId) {
-        await axios.put(`http://localhost:5000/api/properties/${editPropertyId}`, formDataToSend, {
+        await axios.put(`${import.meta.env.VITE_API_URL}/api/properties/${editPropertyId}`, formDataToSend, {
           headers: { 
             Authorization: `Bearer ${user.token}`,
             'Content-Type': 'multipart/form-data'
           }
         });
       } else {
-        await axios.post('http://localhost:5000/api/properties', formDataToSend, {
+        await axios.post(`${import.meta.env.VITE_API_URL}/api/properties`, formDataToSend, {
           headers: { 
             Authorization: `Bearer ${user.token}`,
             'Content-Type': 'multipart/form-data'
@@ -204,7 +204,7 @@ const Dashboard = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this listing?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/properties/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL}/api/properties/${id}`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         fetchMyProperties();

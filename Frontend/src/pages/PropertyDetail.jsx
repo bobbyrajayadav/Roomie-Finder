@@ -23,7 +23,7 @@ const PropertyDetail = () => {
 
   useEffect(() => {
     if (showChat && user && property) {
-      socketRef.current = io('http://localhost:5000');
+      socketRef.current = io(import.meta.env.VITE_API_URL);
       socketRef.current.emit('register_user', user._id);
 
       socketRef.current.on('receive_message', (message) => {
@@ -42,7 +42,7 @@ const PropertyDetail = () => {
 
   const fetchChatHistory = async () => {
     try {
-      const { data } = await axios.get(`http://localhost:5000/api/chat/${id}/${property.owner._id}`, {
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/chat/${id}/${property.owner._id}`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setMessages(data);
@@ -78,7 +78,7 @@ const PropertyDetail = () => {
   useEffect(() => {
     const fetchPropertyDetails = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/properties/${id}`);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/properties/${id}`);
         setProperty(data);
       } catch (error) {
         console.error("Error fetching details", error);
